@@ -134,7 +134,7 @@ export default function ProposalForm() {
   return (
     <main className="shell">
       <header className="mb-6">
-        <h1 className="m-0 text-3xl font-bold text-[#142a43]">New proposal</h1>
+        <h1 className="m-0 text-3xl font-bold text-[#3a2415]">New proposal</h1>
         <p className="mt-2 text-sm text-slate-500">Fields marked <span className="text-red-700">*</span> are required.</p>
         <p className="m-0 flex flex-wrap gap-4">
           <a className="nav-button" href="/proposals" target="_blank">View submitted proposals</a>

@@ -14,7 +14,7 @@ export function middleware(request: NextRequest) {
   if (suppliedPassword(request) !== password) {
     return new NextResponse("Password required.", {
       status: 401,
-      headers: { "WWW-Authenticate": 'Basic realm="Koya proposals", charset="UTF-8"' },
+      headers: { "WWW-Authenticate": 'Basic realm="Admin", charset="UTF-8"' },
     });
   }
   // The browser sends the password by itself, so refuse changes requested by another website.

@@ -7,8 +7,8 @@ export default async function ProposalsPage() {
   const proposals = await listProposals();
   return (
     <main className="shell">
-      <p><Link href="/" className="nav-button">← New proposal</Link></p>
-      <h1 className="mt-0 text-3xl font-bold text-[#142a43]">What we understood</h1>
+      <p><Link href="/new" className="nav-button">← New proposal</Link></p>
+      <h1 className="mt-0 text-3xl font-bold text-[#3a2415]">What we understood</h1>
       <p className="text-sm text-slate-500">Choose a proposal to see what was read from it.</p>
       {proposals.length === 0 && <p className="card">No submitted proposals yet.</p>}
       {proposals.map((p) => (

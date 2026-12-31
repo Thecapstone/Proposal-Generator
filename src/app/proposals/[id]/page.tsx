@@ -45,7 +45,7 @@ export default async function UnderstoodPage({ params }: { params: Promise<{ id:
   return (
     <main className="shell">
       <p><Link href="/proposals" className="nav-button">← All proposals</Link></p>
-      <h1 className="mt-0 mb-1 text-3xl font-bold text-[#142a43]">{asText(proposal.project_title)}</h1>
+      <h1 className="mt-0 mb-1 text-3xl font-bold text-[#3a2415]">{asText(proposal.project_title)}</h1>
       <p className="hint mb-6">{asText(proposal.proposal_number)} · {asText(proposal.company_name)} · {asText(proposal.status).replaceAll("_", " ").toLowerCase()}</p>
 
       {error && (

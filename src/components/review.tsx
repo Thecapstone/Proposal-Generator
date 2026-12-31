@@ -133,7 +133,7 @@ export default function Review({ id, status, sections, jobs, viewed, email }: { 
         </p>
       )}
 
-      {sections.length > 0 && <p className="card text-center text-lg font-bold whitespace-pre-line text-[#142a43]">{email.heading.join("\n")}</p>}
+      {sections.length > 0 && <p className="card text-center text-lg font-bold whitespace-pre-line text-[#3a2415]">{email.heading.join("\n")}</p>}
 
       {sections.map((section) => (
         <SectionCard key={section.id} section={section} job={latest(section.id, "REVISE")} locked={locked} busy={busy} send={send} />
@@ -142,7 +142,7 @@ export default function Review({ id, status, sections, jobs, viewed, email }: { 
       {approved && <SendEmail key={email.textBody} id={id} email={email} job={latest(null, "SEND")} sent={status === "SENT"} copy={copy} />}
 
       {sections.length > 0 && (
-        <div className="sticky bottom-0 -mx-4 border-t border-slate-200 bg-[#f5f7fa] px-4 py-3">
+        <div className="sticky bottom-0 -mx-4 border-t border-slate-200 bg-[#faf7f4] px-4 py-3">
           {error && <p className="error m-0 mb-2" role="alert">{error}</p>}
           {notice && <p className="hint m-0 mb-2" role="status">{notice}</p>}
           <div className="flex flex-wrap items-center gap-2">

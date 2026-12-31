@@ -17,8 +17,8 @@ export default async function ReviewListPage() {
 
   return (
     <main className="shell">
-      <p><Link href="/" className="nav-button">← New proposal</Link></p>
-      <h1 className="mt-0 text-3xl font-bold text-[#142a43]">Review proposals</h1>
+      <p><Link href="/new" className="nav-button">← New proposal</Link></p>
+      <h1 className="mt-0 text-3xl font-bold text-[#3a2415]">Review proposals</h1>
       {data.length === 0 && <p className="card">Nothing to review yet.</p>}
       {data.map((p) => {
         const [problem] = problems((log.data ?? []).filter((entry) => entry.proposal_id === p.id), p.status);

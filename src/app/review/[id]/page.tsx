@@ -31,7 +31,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
   return (
     <main className="shell">
       <p className="flex gap-4"><Link href="/review" className="nav-button">← All proposals</Link><Link href={`/proposals/${id}`} className="nav-button">What we understood</Link></p>
-      <h1 className="mt-0 mb-1 text-3xl font-bold text-[#142a43]">{p.project_title}</h1>
+      <h1 className="mt-0 mb-1 text-3xl font-bold text-[#3a2415]">{p.project_title}</h1>
       <p className="hint mb-6">{p.proposal_number} · {p.company_name} · {p.status === "SENT" && p.sent_at ? <SentAt value={p.sent_at} /> : p.status.replaceAll("_", " ").toLowerCase()}</p>
       <Problems items={problems(log.data ?? [], p.status)} />
       <Review id={id} status={p.status} viewed={Boolean(p.viewed_at)} sections={ordered} jobs={jobs.data as Job[]} email={composeEmail(p, sendText(ordered))} />
