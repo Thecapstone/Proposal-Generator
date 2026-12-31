@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root { color-scheme: light; }
+body { margin: 0; background: #f5f7fa; color: #17253a; font-family: Arial, Helvetica, sans-serif; }
+
+@layer components {
+  .shell { @apply mx-auto max-w-3xl px-4 py-8; }
+  .card { @apply mb-4 rounded-xl border border-slate-200 bg-white p-5; }
+  .card > h2 { @apply m-0 mb-4 text-base font-bold text-[#1a304a]; }
+  .section-title { @apply relative mb-4 flex items-center gap-2; }
+  .section-title h2 { @apply m-0 text-base font-bold text-[#1a304a]; }
+  .help summary { @apply flex size-5 cursor-pointer list-none items-center justify-center rounded-full border border-slate-400 text-xs font-bold text-slate-500; }
+  .help summary::-webkit-details-marker { display: none; }
+  .help[open] summary { @apply border-[#1f527f] text-[#1f527f]; }
+  .help p { @apply absolute top-full left-0 z-10 mt-2 w-72 max-w-full rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-600 shadow-lg; }
+  .grid-fields { @apply grid gap-4 sm:grid-cols-2; }
+  .field { @apply flex min-w-0 flex-col gap-1; }
+  .label { @apply text-xs font-bold text-slate-600; }
+  .hint { @apply text-xs text-slate-500; }
+  .error { @apply text-xs font-semibold text-red-700; }
+  .control { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm; }
+  .control[aria-invalid="true"] { @apply border-red-500; }
+  textarea.control { @apply min-h-24 resize-y; }
+  .button { @apply cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 disabled:cursor-wait disabled:opacity-60; }
+  .button-primary { @apply border-[#1f527f] bg-[#1f527f] px-5 text-white; }
+  /* Top navigation. Pressed while clicked; stays tinted afterwards, as some of these open a new tab. */
+  .nav-button { @apply inline-flex items-center rounded-lg border border-[#1f527f] bg-white px-3 py-2 text-sm font-semibold text-[#1f527f] no-underline shadow-sm transition select-none hover:bg-blue-50 focus:bg-blue-100 active:translate-y-px active:scale-95 active:bg-[#1f527f] active:text-white active:shadow-none; }
+  .row { @apply mb-3 rounded-lg border border-slate-200 bg-slate-50 p-3; }
+  .link { @apply font-semibold text-[#1f527f] underline; }
+  .prose-text { @apply mt-1 mb-0 text-sm leading-relaxed break-words whitespace-pre-wrap; }
+}
