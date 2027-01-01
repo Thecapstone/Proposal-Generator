@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Icon from "@/components/icon";
 import type { ProposalRow } from "@/lib/dashboard";
@@ -43,6 +44,8 @@ export default function Dashboard({ rows, now }: { rows: ProposalRow[]; now: num
   const [days, setDays] = useState("0");
   const [page, setPage] = useState(1);
   const [alerts, setAlerts] = useState(0);
+  const [deleting, setDeleting] = useState("");
+  const router = useRouter();
   // Dates are formatted in the browser, in the viewer's time zone.
   const [mounted, setMounted] = useState(false);
 
@@ -50,6 +53,22 @@ export default function Dashboard({ rows, now }: { rows: ProposalRow[]; now: num
     setMounted(true);
     fetch("/api/review/count").then((r) => r.json()).then((j) => setAlerts(j.count ?? 0)).catch(() => {});
   }, []);
+
+  async function remove(row: ProposalRow) {
+    const sent = row.status === "SENT" ? " It has already been sent to the client, and this removes your record of it." : "";
+    if (!window.confirm(`Delete ${row.number}, "${row.title}"?${sent} Its files are deleted too. This cannot be undone.`)) return;
+    setDeleting(row.id);
+    try {
+      const response = await fetch(`/api/proposals/${row.id}`, { method: "DELETE" });
+      const json = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(json.error ?? "Could not delete the proposal.");
+      router.refresh();
+    } catch (failure) {
+      window.alert((failure as Error).message);
+    } finally {
+      setDeleting("");
+    }
+  }
 
   const search = query.trim().toLowerCase();
   const found = rows.filter((r) =>
@@ -144,6 +163,9 @@ export default function Dashboard({ rows, now }: { rows: ProposalRow[]; now: num
                           <div className="absolute right-0 z-10 mt-1 flex w-52 flex-col gap-1 rounded-lg border border-[#e6ddd5] bg-white p-2 shadow-lg">
                             <Link href={`/review/${r.id}`} className="nav-button">Review</Link>
                             <Link href={`/proposals/${r.id}`} className="nav-button">What we understood</Link>
+                            <button type="button" className="nav-button text-red-700" disabled={deleting === r.id} onClick={() => remove(r)}>
+                              {deleting === r.id ? "Deleting…" : "Delete"}
+                            </button>
                           </div>
                         </details>
                       </div>
